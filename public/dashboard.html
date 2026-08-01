@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Dawn's Cookies</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="dash-header">
+  <h1>Dawn's Cookies — Dashboard</h1>
+  <button id="refresh-btn">Refresh</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="orders">Orders <span id="orders-count" class="count-badge"></span></button>
+  <button class="tab-btn" data-tab="suggestions">Suggestions <span id="suggestions-count" class="count-badge"></span></button>
+</nav>
+
+<main>
+  <section id="orders-panel" class="panel">
+    <div id="orders-list" class="card-list"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="suggestions-panel" class="panel" hidden>
+    <div id="suggestions-list" class="card-list"><p class="empty">Loading…</p></div>
+  </section>
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
