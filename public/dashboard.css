@@ -78,10 +78,33 @@ main { padding: 24px; max-width: 900px; margin: 0 auto; }
 .card-meta { font-size: 13.5px; color: rgba(59,38,24,0.7); margin-top: 6px; }
 .card-body { margin-top: 10px; white-space: pre-wrap; font-size: 13.5px; background: #F1E2CB; padding: 10px 12px; border-radius: 8px; }
 
-.status-select {
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 10px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(59,38,24,0.2);
-  font-size: 13px;
+  flex-wrap: wrap;
 }
+ 
+.btn-hide,
+.btn-delete {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+ 
+.btn-hide {
+  background: #F1E2CB;
+  color: #3B2618;
+}
+.btn-hide:hover { background: #D9BE9C; }
+ 
+.btn-delete {
+  background: #A8462B;
+  color: #fff;
+}
+.btn-delete:hover { background: #8a3921; }

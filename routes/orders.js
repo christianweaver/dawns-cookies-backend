@@ -5,16 +5,9 @@ const { sendNotification } = require('../emailer');
 const dashboardAuth = require('../auth');
 
 // ---------- POST /api/orders ----------
-// PUBLIC endpoint. This is what order.js on your website calls when a
-// customer clicks "Review & send order". Anyone can hit this (it has to
-// be public, since customers aren't logged in), so we validate the input
-// carefully rather than trusting it.
 router.post('/', async (req, res) => {
   const { name, contactMethod, contact, location, date, time, notes, items, total, orderText } = req.body;
 
-  // Basic server-side validation. The frontend already checks these too,
-  // but NEVER trust the frontend alone — someone could call this API
-  // directly (curl, Postman, a bot) skipping your form entirely.
   const missing = [];
   if (!name) missing.push('name');
   if (!contactMethod) missing.push('contactMethod');
@@ -49,8 +42,6 @@ router.post('/', async (req, res) => {
     return res.status(500).json({ error: 'Something went wrong saving your order. Please try again or email us directly.' });
   }
 
-  // Fire-and-forget the email — we don't await-block the customer's
-  // response on it finishing.
   sendNotification({
     subject: `New order from ${name}`,
     text: orderText || JSON.stringify(data, null, 2)
@@ -60,8 +51,6 @@ router.post('/', async (req, res) => {
 });
 
 // ---------- GET /api/orders ----------
-// PROTECTED endpoint — only the dashboard (with the right username/password)
-// can list all orders. This is what keeps customer info from being public.
 router.get('/', dashboardAuth, async (req, res) => {
   const { data, error } = await supabase
     .from('orders')
@@ -77,7 +66,6 @@ router.get('/', dashboardAuth, async (req, res) => {
 });
 
 // ---------- PATCH /api/orders/:id ----------
-// PROTECTED. Lets the dashboard mark an order's status (e.g. "confirmed", "done").
 router.patch('/:id', dashboardAuth, async (req, res) => {
   const { status } = req.body;
   if (!status) return res.status(400).json({ error: 'status is required' });
@@ -88,6 +76,23 @@ router.patch('/:id', dashboardAuth, async (req, res) => {
     .eq('id', req.params.id);
 
   if (error) return res.status(500).json({ error: 'Could not update order.' });
+  res.json({ success: true });
+});
+
+// ---------- DELETE /api/orders/:id ----------
+// PROTECTED. Permanently removes an order row from Supabase.
+// Only the dashboard (with the right username/password) can call this.
+router.delete('/:id', dashboardAuth, async (req, res) => {
+  const { error } = await supabase
+    .from('orders')
+    .delete()
+    .eq('id', req.params.id);
+
+  if (error) {
+    console.error('Failed to delete order:', error.message);
+    return res.status(500).json({ error: 'Could not delete order.' });
+  }
+
   res.json({ success: true });
 });
 

@@ -5,7 +5,6 @@ const { sendNotification } = require('../emailer');
 const dashboardAuth = require('../auth');
 
 // ---------- POST /api/suggestions ----------
-// PUBLIC endpoint, called from contact.js on the Contact & FAQ page.
 router.post('/', async (req, res) => {
   const { name, message } = req.body;
 
@@ -33,7 +32,6 @@ router.post('/', async (req, res) => {
 });
 
 // ---------- GET /api/suggestions ----------
-// PROTECTED — dashboard only.
 router.get('/', dashboardAuth, async (req, res) => {
   const { data, error } = await supabase
     .from('suggestions')
@@ -46,6 +44,22 @@ router.get('/', dashboardAuth, async (req, res) => {
   }
 
   res.json(data);
+});
+
+// ---------- DELETE /api/suggestions/:id ----------
+// PROTECTED. Permanently removes a suggestion row from Supabase.
+router.delete('/:id', dashboardAuth, async (req, res) => {
+  const { error } = await supabase
+    .from('suggestions')
+    .delete()
+    .eq('id', req.params.id);
+
+  if (error) {
+    console.error('Failed to delete suggestion:', error.message);
+    return res.status(500).json({ error: 'Could not delete suggestion.' });
+  }
+
+  res.json({ success: true });
 });
 
 module.exports = router;
