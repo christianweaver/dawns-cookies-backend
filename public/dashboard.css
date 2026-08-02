@@ -102,9 +102,3 @@ main { padding: 24px; max-width: 900px; margin: 0 auto; }
   color: #3B2618;
 }
 .btn-hide:hover { background: #D9BE9C; }
- 
-.btn-delete {
-  background: #A8462B;
-  color: #fff;
-}
-.btn-delete:hover { background: #8a3921; }

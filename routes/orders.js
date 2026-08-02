@@ -79,21 +79,4 @@ router.patch('/:id', dashboardAuth, async (req, res) => {
   res.json({ success: true });
 });
 
-// ---------- DELETE /api/orders/:id ----------
-// PROTECTED. Permanently removes an order row from Supabase.
-// Only the dashboard (with the right username/password) can call this.
-router.delete('/:id', dashboardAuth, async (req, res) => {
-  const { error } = await supabase
-    .from('orders')
-    .delete()
-    .eq('id', req.params.id);
-
-  if (error) {
-    console.error('Failed to delete order:', error.message);
-    return res.status(500).json({ error: 'Could not delete order.' });
-  }
-
-  res.json({ success: true });
-});
-
 module.exports = router;

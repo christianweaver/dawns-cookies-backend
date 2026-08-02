@@ -46,20 +46,4 @@ router.get('/', dashboardAuth, async (req, res) => {
   res.json(data);
 });
 
-// ---------- DELETE /api/suggestions/:id ----------
-// PROTECTED. Permanently removes a suggestion row from Supabase.
-router.delete('/:id', dashboardAuth, async (req, res) => {
-  const { error } = await supabase
-    .from('suggestions')
-    .delete()
-    .eq('id', req.params.id);
-
-  if (error) {
-    console.error('Failed to delete suggestion:', error.message);
-    return res.status(500).json({ error: 'Could not delete suggestion.' });
-  }
-
-  res.json({ success: true });
-});
-
 module.exports = router;

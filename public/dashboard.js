@@ -88,7 +88,6 @@ async function loadOrders() {
         <div class="card-body">${escapeHTML(o.order_text)}</div>
         <div class="card-actions">
           <button type="button" class="btn-hide" data-id="${o.id}">Hide from dashboard</button>
-          <button type="button" class="btn-delete" data-id="${o.id}">Delete permanently</button>
         </div>
       </div>
     `).join('');
@@ -98,21 +97,6 @@ async function loadOrders() {
         const id = Number(btn.dataset.id);
         hideId(HIDDEN_ORDERS_KEY, id);
         loadOrders();
-      });
-    });
-
-    list.querySelectorAll('.btn-delete').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const id = btn.dataset.id;
-        const confirmed = confirm('Permanently delete this order? This cannot be undone.');
-        if (!confirmed) return;
-
-        const res = await fetch(`/api/orders/${id}`, { method: 'DELETE' });
-        if (res.ok) {
-          loadOrders();
-        } else {
-          alert('Could not delete this order. Check the server logs.');
-        }
       });
     });
   } catch (err) {
@@ -147,7 +131,6 @@ async function loadSuggestions() {
         <div class="card-body">${escapeHTML(s.message)}</div>
         <div class="card-actions">
           <button type="button" class="btn-hide" data-id="${s.id}">Hide from dashboard</button>
-          <button type="button" class="btn-delete" data-id="${s.id}">Delete permanently</button>
         </div>
       </div>
     `).join('');
@@ -157,21 +140,6 @@ async function loadSuggestions() {
         const id = Number(btn.dataset.id);
         hideId(HIDDEN_SUGGESTIONS_KEY, id);
         loadSuggestions();
-      });
-    });
-
-    list.querySelectorAll('.btn-delete').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const id = btn.dataset.id;
-        const confirmed = confirm('Permanently delete this suggestion? This cannot be undone.');
-        if (!confirmed) return;
-
-        const res = await fetch(`/api/suggestions/${id}`, { method: 'DELETE' });
-        if (res.ok) {
-          loadSuggestions();
-        } else {
-          alert('Could not delete this suggestion. Check the server logs.');
-        }
       });
     });
   } catch (err) {
